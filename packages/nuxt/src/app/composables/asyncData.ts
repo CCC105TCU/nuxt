@@ -686,7 +686,7 @@ function createAsyncData<
         }
       }
       // Avoid fetching same key that is already fetched
-      if (granularCachedData || opts.cause === 'initial' || nuxtApp.isHydrating) {
+      if (granularCachedData || nuxtApp.isHydrating) {
         const cachedData = 'cachedData' in opts ? opts.cachedData : options.getCachedData!(key, nuxtApp, { cause: opts.cause ?? 'refresh:manual' })
         if (cachedData !== undefined) {
           nuxtApp.payload.data[key] = asyncData.data.value = cachedData as DataT
@@ -808,7 +808,7 @@ const getDefaultCachedData: AsyncDataOptions<any>['getCachedData'] = (key, nuxtA
     return nuxtApp.payload.data[key]
   }
 
-  if (ctx.cause !== 'refresh:manual' && ctx.cause !== 'refresh:hook') {
+  if (ctx.cause !== 'refresh:manual' && ctx.cause !== 'refresh:hook' && ctx.cause !== 'initial') {
     return nuxtApp.static.data[key]
   }
 }
